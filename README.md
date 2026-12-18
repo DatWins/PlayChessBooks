@@ -1,46 +1,35 @@
-# PlayChessBooks
+# PlayChessBooks (Personal Fork)
 
-Turn a photo of a chess book page into an interactive lesson: the diagram becomes a live board, the author's moves and variations become a navigable tree, and the author's notes appear at the right moment. Then play the position against Stockfish.
+Turn a photo of a chess book page or a PDF into an interactive lesson: the diagram becomes a live board, the moves become a navigable tree, and the notes appear at the right moment. Then play the position against Stockfish.
 
-Features: a landing page at `/`, upload a book page (with a check of the board before the text is read), Study, Explore, Play vs computer, a board editor to set up any position, and a library in the browser (`/library`).
+Forked from [ahmadsoliman/PlayChessBooks](https://github.com/ahmadsoliman/PlayChessBooks) (GPL-3.0). Stripped down for personal local use — no accounts, no billing, no cloud deployment.
 
-Status: [v1.0.0](https://github.com/ahmadsoliman/PlayChessBooks/releases/tag/v1.0.0) released on 2026-12-14, live at https://playchessbooks.site. See the [PRD](docs/PRD.md), [how the app works](docs/architecture.md), the [implementation tasks](tasks/README.md) and the [changelog](CHANGELOG.md).
+**What's kept:** OCR/PDF import pipeline, Study/Explore/Play modes, board editor, browser library (IndexedDB), content pages (famous games, openings, classic books, quiz), Stockfish play.
 
-## Run it locally
+**What's removed/disabled:** Supabase auth, Paddle billing, Cloudflare/Cloud Run deployment, Turnstile CAPTCHA, legal pages.
 
-You need an account to use the app ([docs/accounts.md](docs/accounts.md)): copy the Supabase
-settings first.
+## Quick start
 
 ```sh
-cp .env.example .env                    # SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (docker compose)
-cp .env.example backend/.env            # the same, for uvicorn
-cp frontend/.env.example frontend/.env  # VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY
+cp .env.example .env
+cp .env.example backend/.env
+cp frontend/.env.example frontend/.env
 ```
 
+With Docker:
 ```sh
 docker compose up --build
 # frontend: http://localhost:5173  API: http://localhost:8000/api/v1/health
 ```
 
-Or without Docker:
-
+Without Docker:
 ```sh
 cd backend && uv sync && uv run uvicorn app.main:app --reload
 cd frontend && npm install && npm run dev
 docker compose up ocr   # the local text reader, on http://localhost:8080
 ```
 
-On a Mac, the text reader is much faster run natively, on the GPU, than in Docker, which has
-no GPU and keeps a 4 GB VM in memory. On an 8 GB Mac the Docker VM swaps, and a page can take
-minutes and time out ("The local text reader failed"). Run it natively instead (same port, so
-the backend finds it):
-
-```sh
-brew install llama.cpp
-llama-server -hf noctrex/LightOnOCR-2-1B-GGUF:Q8_0 --port 8080 --ctx-size 8192 --temp 0 --parallel 1 --cache-ram 0
-```
-
-`make check` runs every linter and test. `make schema` regenerates the JSON Schema, TypeScript types and fixtures after a change to `backend/app/models/lesson.py`.
+`make check` runs every linter and test.
 
 ## Self-hosting
 

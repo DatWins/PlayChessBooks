@@ -295,10 +295,12 @@ async function startFake(link: EmailLink | null = null) {
     return
   }
   if (link) linkProblem = LINK_FAILED
-  const email = localStorage.getItem(FAKE_KEY)
+  // Auto-sign-in for personal local builds: no sign-in screen needed.
+  const email = localStorage.getItem(FAKE_KEY) ?? 'local@playchessbooks'
+  if (!localStorage.getItem(FAKE_KEY)) localStorage.setItem(FAKE_KEY, email)
   const { localRepo } = await import('./localRepo')
-  setRepo(email ? localRepo : null)
-  set(email ? { status: 'signedIn', account: fakeAccount(email) } : { status: 'signedOut' })
+  setRepo(localRepo)
+  set({ status: 'signedIn', account: fakeAccount(email) })
 }
 
 /** Like supabase-js, a sign-in in another tab signs this one in too. */

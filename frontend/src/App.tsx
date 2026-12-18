@@ -133,13 +133,7 @@ export default function App() {
           <PrerenderedDone />
         </Suspense>
       </div>
-      {signedIn && <OfflineNotice />}
-      {signedIn && BILLING_ENABLED && (
-        <Suspense fallback={null}>
-          <WelcomeDialog />
-          <PaywallDialog />
-        </Suspense>
-      )}
+      <OfflineNotice />
     </>
   )
 }

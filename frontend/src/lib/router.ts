@@ -126,18 +126,5 @@ export function useRoute(): Route {
   return parseRoute(path)
 }
 
-/** Screens anyone can open; every other one needs a signed-in account. The sample lesson is
- * built into the app and uses no backend, so it is public too. */
-export const isPublic = (route: Route) =>
-  route.name === 'home' ||
-  route.name === 'about' ||
-  route.name === 'pricing' ||
-  CONTENT_ROUTES.has(route.name) ||
-  route.name === 'privacy' ||
-  route.name === 'terms' ||
-  route.name === 'refunds' ||
-  route.name === 'login' ||
-  route.name === 'resetPassword' ||
-  route.name === 'confirm' ||
-  route.name === 'checkEmail' ||
-  route.name === 'sample'
+/** All screens are public in this personal local build (no auth). */
+export const isPublic = (_route: Route) => true

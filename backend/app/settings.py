@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     # database: count paid reads per account in Supabase (`take_paid_read`), so the limits
     # survive restarts; the limits themselves are in the table private.limits. memory: count
     # in this process (GEMINI_DAILY_CAP_PER_IP), as without accounts.
-    paid_read_budget: Literal["database", "memory"] = "database"
+    paid_read_budget: Literal["database", "memory"] = "memory"
     llm_fallback: Literal["gemini", "llamaparse", "none"] = "gemini"
     # With a fallback reader, read every page with it too and take its moves where the two
     # readings differ and the page still reads as well: LlamaParse gets the bold (main line)
@@ -93,7 +93,7 @@ class Settings(BaseSettings):
     supabase_publishable_key: str | None = None
     # Only for local development and tests without a Supabase project: AUTH_REQUIRED=false lets
     # anyone use the API. Leave it on (the default) anywhere reachable from the internet.
-    auth_required: bool = True
+    auth_required: bool = False
     # Paddle (docs/billing.md): the server-side API key, for cancelling a subscription and
     # opening Paddle's customer portal. Without it /billing answers 503. PADDLE_ENV picks
     # Paddle's sandbox or the live API; the key must belong to the same one.
