@@ -3,16 +3,12 @@ import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import { LandingScreen } from './components/landing/LandingScreen'
 import { OfflineNotice } from './components/OfflineNotice'
 import { resetLinkProblem, useAuth } from './lib/auth'
-import { BILLING_ENABLED } from './lib/billing'
 import { setHead } from './lib/head'
 import { routeHead } from './lib/pageMeta'
 import { isPublic, navigate, parseRoute, useRoute, type Route } from './lib/router'
 
 // Each screen is its own chunk, so the landing page doesn't load the editor, the lesson
 // screen or the library code.
-const WelcomeDialog = lazy(() =>
-  import('./components/billing/WelcomeDialog').then((m) => ({ default: m.WelcomeDialog })),
-)
 const AboutScreen = lazy(() =>
   import('./components/AboutScreen').then((m) => ({ default: m.AboutScreen })),
 )
@@ -65,12 +61,6 @@ const LibraryScreen = lazy(() =>
   import('./components/library/LibraryScreen').then((m) => ({ default: m.LibraryScreen })),
 )
 
-const PricingScreen = lazy(() =>
-  import('./components/billing/PricingScreen').then((m) => ({ default: m.PricingScreen })),
-)
-const PaywallDialog = lazy(() =>
-  import('./components/billing/PaywallDialog').then((m) => ({ default: m.PaywallDialog })),
-)
 
 const content = () => import('./components/content/ContentRoutes')
 const ContentRoute = lazy(() => content().then((m) => ({ default: m.ContentRoute })))
@@ -158,7 +148,6 @@ function Screen({ route }: { route: Route }) {
   if (route.name === 'book') return <BookScreen key={route.id ?? ''} id={route.id} />
   if (route.name === 'about') return <AboutScreen />
   if (route.name === 'account') return <AccountScreen />
-  if (route.name === 'pricing') return <PricingScreen />
   if (route.name === 'gamePlay') return <LessonRoute key={route.slug} id={`game-${route.slug}`} />
   if (
     route.name === 'games' ||
